@@ -154,32 +154,6 @@ Notes on AutoSave behaviour:
   colour/brightness tweak afterwards, wait for the settle time, and that
   state will be saved.
 
-### What is `ESP02_min`?
-
-`ESP02_min` is **not an older version** — it is the same WLED version built
-with optional features stripped out (`[env:esp8266_2m_min]`). In 16.1.0 the
-decompressed sizes were roughly: full ESP02 902,464 bytes, `ESP02_min`
-761,504 bytes (sizes vary by version; the custom AutoSave build below was
-906,000 bytes).
-
-That matters because the TYWE3L has only 2 MB of flash: the 512 KB filesystem
-(`2m512k` config) plus the running firmware leave little room to stage a
-full OTA image beside it, so a direct full-to-full OTA can fail with
-“not enough space”. Running the smaller `_min` build first frees enough room
-for the full image — hence the two-step update below.
-
-`_min` disables Alexa, HueSync, IR, MQTT, Adalight, Loxone, WebSockets,
-ESPNow, 2D effects, particle systems, PixelForge and Improv Wi-Fi scan. Core
-light control, Wi-Fi, the web UI, presets/config storage and — deliberately —
-OTA stay enabled. Treat it purely as a stepping-stone/recovery build:
-
-- do **not** save settings while running `_min` (settings belonging to the
-  disabled features are dropped), and
-- expect a firmware-validation prompt, because its release name
-  (`ESP02_min`) differs from `ESP02`. Tick **Ignore firmware validation**
-  (when scripting the upload, send `skipValidation=1` as a form field
-  *before* the file field).
-
 ### 1. Build the custom firmware locally
 
 You need Git, Node.js and Python 3.12 (the version WLED CI uses), plus
